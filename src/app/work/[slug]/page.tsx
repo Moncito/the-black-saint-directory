@@ -8,6 +8,7 @@ import { getNextProject, getProject, projects } from "@/content/projects";
 import { TLink } from "@/components/Transition";
 import { Badge, ExternalLink, Label } from "@/components/ui";
 import { CaseStudyShell } from "@/components/work/CaseStudy";
+import { ProjectCover } from "@/components/work/ProjectCover";
 import { CaseChapter } from "@/components/home/WorkChapters";
 import { getChapter } from "@/content/chapters";
 
@@ -60,19 +61,9 @@ export default async function CaseStudy({ params }: Props) {
       </header>
 
       <div className="gutter">
-        {/* The work index's thumbnail grows into this plate. It is also the LCP. */}
-        <div data-shared-target className="case__media overflow-hidden bg-carbon">
-          <Image
-            src={project.plate}
-            alt={`${project.name} — ${project.meta}`}
-            width={2400}
-            height={1500}
-            sizes="100vw"
-            preload
-            fetchPriority="high"
-            loading="eager"
-            className="h-auto w-full"
-          />
+        {/* The thumbnail (or the next-project teaser) grows into this cover. It is also the LCP. */}
+        <div data-shared-target className="case__media">
+          <ProjectCover project={project} priority />
         </div>
       </div>
 
@@ -160,15 +151,8 @@ export default async function CaseStudy({ params }: Props) {
           </p>
           <p className="t-label mt-6 text-fog">{next.meta}</p>
         </div>
-        <div className="case-next__plate case__media overflow-hidden bg-carbon">
-          <Image
-            src={next.plate}
-            alt=""
-            width={2400}
-            height={1500}
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="work-image h-auto w-full group-hover:scale-[1.03]"
-          />
+        <div className="case-next__plate case__media">
+          <ProjectCover project={next} sizes="(min-width: 768px) 40vw, 100vw" />
         </div>
       </TLink>
     </CaseStudyShell>

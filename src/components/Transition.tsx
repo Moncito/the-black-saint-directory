@@ -25,7 +25,7 @@ import { useLenis } from "./SmoothScroll";
  */
 
 /** `shared` is an image that should grow into the next page (work → case study). */
-type Navigate = (href: string, shared?: HTMLImageElement | null) => void;
+type Navigate = (href: string, shared?: HTMLElement | null) => void;
 
 const TransitionContext = createContext<Navigate>(() => {});
 
@@ -51,7 +51,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const busy = useRef(false);
   const pending = useRef<string | null>(null);
   const failsafe = useRef<number | undefined>(undefined);
-  const clone = useRef<HTMLImageElement | null>(null);
+  const clone = useRef<HTMLElement | null>(null);
 
   const reset = useCallback(() => {
     busy.current = false;
@@ -77,12 +77,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     const to = target.getBoundingClientRect();
     gsap.set(target, { visibility: "hidden" });
     gsap
-      .timeline({
-        onComplete: () => {
-          gsap.set(target, { clearProps: "visibility" });
-          reset();
-        },
-      })
+      .timeline({ onComplete: reset })
       .to(img, {
         left: to.left,
         top: to.top,
@@ -91,7 +86,11 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         duration: 1.05,
         ease: EASE.inOut,
       })
-      .to("main, [data-footer]", { autoAlpha: 1, duration: 0.9, ease: "power2.out" }, 0.45);
+      .to("main, [data-footer]", { autoAlpha: 1, duration: 0.9, ease: "power2.out" }, 0.45)
+      // Hand over to the real cover with a short crossfade, so a thumbnail that
+      // differs from the cover (the work index's plates) never pops.
+      .set(target, { clearProps: "visibility" })
+      .to(img, { autoAlpha: 0, duration: 0.35, ease: "power1.out" });
   }, [lenis, reset]);
 
   const enter = useCallback(() => {
@@ -130,12 +129,21 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
 
       const from = shared?.getBoundingClientRect();
       if (shared && from && from.width > 40 && !reducedMotion) {
-        const img = shared.cloneNode() as HTMLImageElement;
-        img.removeAttribute("class");
-        img.removeAttribute("sizes");
-        img.removeAttribute("srcset");
-        img.src = shared.currentSrc || shared.src;
-        img.alt = "";
+        // An image travels as itself; a whole cover travels as a copy of its markup.
+        let img: HTMLElement;
+        if (shared instanceof HTMLImageElement) {
+          const pic = shared.cloneNode() as HTMLImageElement;
+          pic.removeAttribute("class");
+          pic.removeAttribute("sizes");
+          pic.removeAttribute("srcset");
+          pic.src = shared.currentSrc || shared.src;
+          pic.alt = "";
+          img = pic;
+        } else {
+          img = shared.cloneNode(true) as HTMLElement;
+          img.removeAttribute("data-shared");
+          img.setAttribute("aria-hidden", "true");
+        }
         Object.assign(img.style, {
           position: "fixed",
           left: from.left + "px",
@@ -262,7 +270,13 @@ export function TLink({ href, onClick, shared, children, ...rest }: TLinkProps) 
     )
       return;
     event.preventDefault();
-    navigate(href, shared ? event.currentTarget.querySelector("img") : null);
+    const link = event.currentTarget;
+    navigate(
+      href,
+      shared
+        ? (link.querySelector<HTMLElement>("[data-shared]") ?? link.querySelector("img"))
+        : null,
+    );
   };
 
   return (

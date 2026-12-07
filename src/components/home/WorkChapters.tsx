@@ -478,7 +478,7 @@ const LOG = Array.from({ length: 7 * 16 }, (_, i) => {
  * The EasyHire home hero rebuilt in HTML from the live site (easyhireva.com):
  * same words, colours and type. Sharp at any size, and it can move.
  */
-function EasyHireScreen() {
+export function EasyHireScreen() {
   return (
     <div
       className="eh"
@@ -540,7 +540,7 @@ function EasyHireScreen() {
  * The Luwas Travel home hero rebuilt from the live site
  * (luwas-travel-app.vercel.app): its own photo, words and type.
  */
-function LuwasScreen() {
+export function LuwasScreen() {
   return (
     <div
       className="lw"

@@ -709,6 +709,48 @@ html.intro-reveal [data-nav-logo] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
   }
 }
+/* Project covers (case study hero, next-project teaser). */
+.cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ch-bg, var(--color-carbon));
+}
+.cover__frame {
+  width: 80%;
+  overflow: hidden;
+  border: 1px solid var(--color-graphite);
+  border-radius: clamp(6px, 1vw, 14px);
+  background: var(--color-ink);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7);
+}
+.cover__frame .chapter__chrome {
+  padding: clamp(5px, 0.8vw, 10px) clamp(8px, 1vw, 14px);
+}
+.cover__frame .chapter__chrome span {
+  width: clamp(4px, 0.6vw, 8px);
+}
+.cover__phone {
+  position: relative;
+  height: 84%;
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  border: clamp(4px, 0.6vw, 8px) solid #0d0d0d;
+  border-radius: clamp(16px, 3vw, 42px);
+  background: #0d0d0d;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+  rotate: -5deg;
+}
+/* "How we built it" strips covers to their crossed box, like any media. */
+.case[data-built] .cover > * {
+  opacity: 0;
+}
+.cover > * {
+  transition: opacity 0.7s var(--ease-power4);
+}
 /* Phones: say what it is before showing it. */
 @media (max-width: 767px) {
   .chapter__grid--mobile .chapter__copy {
