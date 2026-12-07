@@ -11,7 +11,7 @@ import { Badge, SectionHead } from "@/components/ui";
 import { instrumentSerif } from "./chapterFonts";
 
 /**
- * Selected work as chapters (prototype).
+ * Selected work as chapters.
  *
  * Each project gets the whole screen. On desktop a chapter pins while its demo
  * plays out with scroll, then the next chapter slides up over it. Web projects
@@ -167,22 +167,10 @@ function buildChapter(tl: gsap.core.Timeline, stage: HTMLElement) {
   }
 
   // TrabaWHO: the Taglish types in, then the card fills row by row.
-  const input = q<HTMLElement>(".booking__input-text")[0];
-  if (input) {
-    const full = input.dataset.text ?? input.textContent ?? "";
-    const typed = { n: 0 };
-    tl.fromTo(
-      typed,
-      { n: 0 },
-      {
-        n: full.length,
-        duration: 0.25,
-        onUpdate: () => {
-          input.textContent = full.slice(0, Math.round(typed.n));
-        },
-      },
-      0.05,
-    );
+  // Letters are revealed, never rewritten: React owns this text.
+  const chars = q(".booking__char");
+  if (chars.length) {
+    tl.from(chars, { opacity: 0, duration: 0.001, stagger: 0.25 / chars.length }, 0.05);
     tl.from(q(".booking__model"), { opacity: 0, duration: 0.06 }, 0.32);
     tl.from(q(".booking__head"), { opacity: 0, y: 10, duration: 0.08 }, 0.38);
     tl.from(q(".booking__row"), { opacity: 0, x: -14, duration: 0.07, stagger: 0.07 }, 0.46);
@@ -334,10 +322,12 @@ function DemoView({ demo }: { demo: Demo }) {
       return (
         <div className="chapter-demo booking">
           <p className="t-label chapter__muted">{demo.inputLabel}</p>
-          <p className="booking__input">
-            <span className="booking__input-text" data-text={demo.input}>
-              {demo.input}
-            </span>
+          <p className="booking__input" aria-label={demo.input}>
+            {Array.from(demo.input).map((c, i) => (
+              <span key={i} aria-hidden="true" className="booking__char">
+                {c}
+              </span>
+            ))}
           </p>
           <p className="booking__model t-label">
             <span>{demo.model}</span>

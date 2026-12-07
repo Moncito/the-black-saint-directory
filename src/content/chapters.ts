@@ -1,5 +1,5 @@
 /**
- * Home "Selected work" chapters (prototype).
+ * Home "Selected work" chapters.
  *
  * Copy comes from the owner's portfolio (saintsportfolio.vercel.app), the live
  * product sites and docs/content.md — nothing invented. Each chapter carries
