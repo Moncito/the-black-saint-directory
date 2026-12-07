@@ -48,7 +48,7 @@ export type Chapter = {
   /** Highlighted note, if any. */
   note?: string;
   /** Web chapters: the screen is rebuilt in HTML instead of a screenshot. */
-  rebuilt?: "easyhire";
+  rebuilt?: "easyhire" | "luwas";
   /** Colour world for the chapter, taken from the product's own UI. */
   theme?: Theme;
   demo: Demo;
@@ -78,6 +78,7 @@ export const chapters: Chapter[] = [
     kind: "Travel platform · Client",
     line: "A travel companion for the Philippines: curated destinations, personalised itineraries and booking in one place.",
     points: ["Destination discovery", "Itinerary planning", "Promos and travel history"],
+    rebuilt: "luwas",
     demo: {
       type: "destinations",
       label: "Trending destinations",

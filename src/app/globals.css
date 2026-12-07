@@ -896,6 +896,10 @@ a:focus-visible :is(.gallery__browser, .gallery__phone) {
   .chapter__visual:has(.verify, .dest) {
     padding-bottom: clamp(140px, 24svh, 220px);
   }
+  /* The Luwas hero is centred, search bar and all: keep the card below it. */
+  .chapter__visual:has(.dest) {
+    padding-bottom: clamp(170px, 30svh, 260px);
+  }
 }
 .chapter__frame {
   overflow: hidden;
@@ -1033,13 +1037,13 @@ a:focus-visible :is(.gallery__browser, .gallery__phone) {
   gap: 12px;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 0;
+  padding: 9px 0;
   border-bottom: 1px solid var(--color-graphite);
 }
 .dest__name {
   display: block;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
@@ -1243,6 +1247,128 @@ a:focus-visible :is(.gallery__browser, .gallery__phone) {
 .eh-btn--amber {
   background: rgb(242 169 59);
   color: rgb(32 36 43);
+}
+/* Luwas Travel's home hero, rebuilt. */
+.chapter__screen:has(.lw) {
+  container-type: inline-size;
+}
+.lw {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--font-sans);
+}
+.lw::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.36), rgb(0 0 0 / 0.16) 50%, rgb(0 0 0 / 0.46));
+}
+.lw-nav,
+.lw-hero {
+  position: relative;
+  z-index: 1;
+}
+.lw-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 7cqw;
+  padding-inline: 2.6cqw;
+  font-size: 1.15cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lw-brand {
+  font-size: 2.6cqw;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+}
+.lw-links {
+  display: flex;
+  gap: 3.2cqw;
+}
+.lw-active {
+  padding-bottom: 0.4cqw;
+  border-bottom: 1px solid #fff;
+}
+.lw-login {
+  padding: 0.9cqw 1.8cqw;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+}
+.lw-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 8.5cqw;
+  text-align: center;
+}
+.lw-word {
+  display: inline-block;
+}
+.lw-h1 {
+  font-size: 5cqw;
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: pre;
+}
+.lw-escape {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+}
+.lw-h2 {
+  font-size: 6.4cqw;
+  font-weight: 760;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: rgb(70 70 70 / 0.72);
+  white-space: pre;
+}
+.lw-sub {
+  max-width: 62cqw;
+  margin-top: 2.4cqw;
+  font-size: 1.9cqw;
+  line-height: 1.5;
+}
+.lw-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 72cqw;
+  margin-top: 4.4cqw;
+  padding: 1.1cqw 1.2cqw 1.1cqw 2.4cqw;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(8px);
+  font-size: 1.5cqw;
+}
+.lw-field {
+  display: flex;
+  gap: 1.2cqw;
+  align-items: center;
+  opacity: 0.85;
+}
+.lw-pin {
+  width: 1cqw;
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+}
+.lw-go {
+  padding: 1cqw 2.2cqw;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(56 189 248), rgb(37 99 235));
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .booking__dot {
   width: 8px;

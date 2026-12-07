@@ -143,6 +143,13 @@ function buildChapter(tl: gsap.core.Timeline, stage: HTMLElement) {
     tl.from(q(".eh-col"), { opacity: 0, y: 14, duration: 0.1, stagger: 0.04 }, 0.24);
   }
 
+  // Rebuilt Luwas hero: the headline rises over the hills, then the search.
+  if (has(".lw")) {
+    tl.from(q(".lw-word"), { yPercent: 60, opacity: 0, duration: 0.08, stagger: 0.03 }, 0.04);
+    tl.from(q(".lw-sub"), { opacity: 0, y: 10, duration: 0.08 }, 0.2);
+    tl.from(q(".lw-search"), { opacity: 0, y: 16, scale: 0.96, duration: 0.1 }, 0.24);
+  }
+
   // EasyHire: the role moves through the check, step by step.
   if (has(".verify")) {
     tl.from(q(".verify"), { opacity: 0, y: 24, duration: 0.1 }, 0.3);
@@ -235,6 +242,8 @@ function WebChapter(props: Props) {
           <div className="chapter__screen">
             {chapter.rebuilt === "easyhire" ? (
               <EasyHireScreen />
+            ) : chapter.rebuilt === "luwas" ? (
+              <LuwasScreen />
             ) : (
               <Image
                 src={project.screen}
@@ -439,6 +448,66 @@ function EasyHireScreen() {
           <span className="eh-kicker eh-kicker--green">For employers</span>
           <span className="eh-copy">Skilled Filipino VAs, ready to interview. Start on the free plan.</span>
           <span className="eh-btn eh-btn--green">I&apos;m hiring →</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Luwas, rebuilt ---------- */
+
+/**
+ * The Luwas Travel home hero rebuilt from the live site
+ * (luwas-travel-app.vercel.app): its own photo, words and type.
+ */
+function LuwasScreen() {
+  return (
+    <div
+      className="lw"
+      role="img"
+      aria-label="Luwas Travel home page: Your next great escape starts here."
+    >
+      <Image
+        src="/work/luwas/hero.jpg"
+        alt=""
+        fill
+        sizes="(min-width: 768px) 62vw, 92vw"
+        className="chapter__shot lw-photo object-cover"
+      />
+      <div className="lw-nav">
+        <span className="lw-brand">LUWAS</span>
+        <span className="lw-links">
+          <span className="lw-active">Home</span>
+          <span>Itineraries</span>
+          <span>Promo!</span>
+          <span>Destinations</span>
+          <span>Travel history</span>
+        </span>
+        <span className="lw-login">Login</span>
+      </div>
+      <div className="lw-hero">
+        <p className="lw-h1">
+          {["Your", "Next", "Great"].map((w) => (
+            <span key={w} className="lw-word">
+              {w}{" "}
+            </span>
+          ))}
+          <span className="lw-word lw-escape">Escape</span>
+        </p>
+        <p className="lw-h2">
+          <span className="lw-word">Starts </span>
+          <span className="lw-word">Here</span>
+        </p>
+        <p className="lw-sub">
+          From hidden beaches to mountain retreats. Explore breathtaking destinations across the
+          Philippines.
+        </p>
+        <div className="lw-search">
+          <span className="lw-field">
+            <span aria-hidden="true" className="lw-pin" />
+            Where do you want to go?
+          </span>
+          <span className="lw-go">Search</span>
         </div>
       </div>
     </div>
