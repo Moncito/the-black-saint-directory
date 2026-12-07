@@ -47,7 +47,7 @@ export function siteGraph() {
       description: site.description,
       slogan: `${hero.line1} ${hero.line2}`,
       foundingDate: "2026",
-      email: "hello@blacksaintdirectory.studio",
+      email: site.email,
       address: { "@type": "PostalAddress", addressLocality: "Manila", addressCountry: "PH" },
       areaServed: [
         { "@type": "City", name: "Manila" },

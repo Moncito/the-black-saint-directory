@@ -162,6 +162,6 @@ Founders: Moncito Glenn Hernandez (CEO · Founder · Director · Software Engine
 ## Still open
 
 - Domain (not bought yet) — use the Vercel URL until then.
-- Inquiry inbox email address.
+- ~~Inquiry inbox email address.~~ `hello@blacksaintdirectory.studio` (shown in the footer and on the Start page). The mailbox must exist and receive mail.
 - Social links (co-founder is setting them up).
 - Founder photo reshoot (current photos are placeholders-quality).

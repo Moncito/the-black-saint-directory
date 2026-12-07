@@ -4,6 +4,7 @@ import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react"
 import { carePlans, formatPhp } from "@/content/pricing";
 import { levels, quote, serviceLines, type Selection } from "@/lib/quote";
 import { tick } from "@/lib/sound";
+import { site as studio } from "@/content/site";
 
 type Status = "idle" | "sending" | "sent" | "invalid" | "not_configured" | "failed";
 
@@ -255,11 +256,27 @@ export function QuoteBuilder() {
             {errors[status] && (
               <p role="alert" className="t-small mt-4 text-error">
                 {errors[status]}
+                {(status === "not_configured" || status === "failed") && (
+                  <>
+                    {" "}
+                    Email us instead at{" "}
+                    <a href={`mailto:${studio.email}`} className="underline">
+                      {studio.email}
+                    </a>
+                    .
+                  </>
+                )}
               </p>
             )}
             <button type="submit" disabled={status === "sending"} className="quote__submit t-label">
               {status === "sending" ? "Sending" : "Send this to us"} <span aria-hidden="true">→</span>
             </button>
+            <p className="t-small mt-6 text-fog">
+              Prefer email?{" "}
+              <a href={`mailto:${studio.email}`} className="link-line text-current">
+                {studio.email}
+              </a>
+            </p>
           </form>
         )}
       </div>

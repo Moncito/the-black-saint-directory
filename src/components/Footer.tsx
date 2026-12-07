@@ -79,6 +79,11 @@ export function Footer() {
                   <span className="link-line">{cta.action}</span>
                 </TLink>
               </li>
+              <li>
+                <a href={`mailto:${site.email}`} className={linkClass}>
+                  <span className="link-line">{site.email}</span>
+                </a>
+              </li>
               {connect.map((link) => (
                 <li key={link.href}>
                   <a

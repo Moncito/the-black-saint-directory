@@ -42,6 +42,10 @@ From ₱350,000
 
 Beautiful and fast is not a contradiction.
 
+## Contact
+
+Email: hello@blacksaintdirectory.studio
+
 ## CTA
 
 **Ready to be extraordinary?**

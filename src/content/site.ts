@@ -7,6 +7,7 @@ export const site = {
   location: "Digital studio — Manila, PH",
   disciplines: "Websites · 3D · Systems · Mobile",
   timeZone: "Asia/Manila",
+  email: "hello@blacksaintdirectory.studio",
 } as const;
 
 export const nav = [
