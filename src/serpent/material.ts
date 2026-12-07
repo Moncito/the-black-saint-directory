@@ -26,6 +26,7 @@ const vertex = /* glsl */ `
   out float vU;
   out float vAngle;
   out float vViewZ;
+  out vec2 vLogo;
 
   vec3 fetchRow(float s, int row) {
     float f = clamp(s / uTotal, 0.0, 1.0) * (uCount - 1.0);
@@ -71,6 +72,7 @@ const vertex = /* glsl */ `
     vU = aU;
     vAngle = aAngle;
     vViewZ = -view.z;
+    vLogo = local.xy;
     gl_Position = projectionMatrix * view;
   }
 `;
@@ -94,13 +96,50 @@ const fragment = /* glsl */ `
   in float vU;
   in float vAngle;
   in float vViewZ;
+  in vec2 vLogo;
 
   out vec4 outColor;
 
   const vec3 CANDLE = vec3(1.0, 0.86, 0.68);
   const vec3 INK = vec3(0.039);
 
+  float segment(vec2 p, vec2 a, vec2 b) {
+    vec2 ab = b - a;
+    return length(p - a - ab * clamp(dot(p - a, ab) / dot(ab, ab), 0.0, 1.0));
+  }
+
+  // Distance to the crossbar strand the tail passes under, in the logo's units
+  // (centred on the symbol, y up): the bend off the right leg, then the first
+  // diagonal. Same points as the centreline in serpent-path.json.
+  float crossbar(vec2 p) {
+    const vec2 P0 = vec2(5.0, 16.864);
+    const vec2 C = vec2(5.0, 3.86);
+    const vec2 P1 = vec2(-6.97, -1.22);
+    const vec2 P2 = vec2(-37.02, -15.25);
+    float d = segment(p, P1, P2);
+    vec2 prev = P0;
+    for (int i = 1; i <= 8; i++) {
+      float t = float(i) / 8.0;
+      vec2 q = mix(mix(P0, C, t), mix(C, P1, t), t);
+      d = min(d, segment(p, prev, q));
+      prev = q;
+    }
+    return d;
+  }
+
   void main() {
+    // In the logo the tail stops short of the crossbar, leaving the same gap
+    // as every other crossing: an 11-unit knockout around the strand (stroke 6
+    // + gap 5). In 3D the tail tucks under in depth; as the body flattens the
+    // knockout opens, so the flat serpent is the logo file exactly.
+    float keep = 1.0;
+    if (uFlat > 0.2 && vU * uBody < 40.0) {
+      float d = crossbar(vLogo);
+      float aa = max(fwidth(d), 1e-3);
+      keep = smoothstep(-aa, aa, d - 11.0 * smoothstep(0.2, 0.9, uFlat));
+      if (keep <= 0.0) discard;
+    }
+
     vec3 n = normalize(vNormal);
     if (!gl_FrontFacing) n = -n;
     vec3 v = normalize(cameraPosition - vWorld);
@@ -160,7 +199,7 @@ const fragment = /* glsl */ `
       + fract(sin(dot(gl_FragCoord.yx, vec2(39.346, 11.135))) * 24634.6345) - 1.0;
     color = max(color + dn * (1.0 / 255.0) * (1.0 - white), 0.0);
 
-    outColor = vec4(min(color, vec3(1.0)) * uFade, uFade);
+    outColor = vec4(min(color, vec3(1.0)) * uFade, uFade) * keep;
   }
 `;
 

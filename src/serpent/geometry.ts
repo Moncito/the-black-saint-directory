@@ -10,17 +10,26 @@ import * as THREE from "three";
 /** Stroke weight of the logo is 12 units, so the tube radius is 6. */
 export const RADIUS = 6;
 
-/** Head silhouette, matched to the logo's head: [distance past the path end, radius]. */
+/**
+ * Head silhouette: [distance past the path end, radius]. Traced from the
+ * logo's head — the pentagon in serpent-path.json, drawn with a 2.5 round-join
+ * stroke — so the flat serpent hands over to the logo file without its head
+ * changing shape: straight flanks, widest at 6, a small rounded point at 16.25.
+ */
 const HEAD: [number, number][] = [
   [0, 6],
-  [2, 6.6],
-  [5, 7.6],
-  [7.5, 7.8],
-  [10, 6.9],
-  [12.5, 5.0],
-  [14.5, 3.0],
-  [15.8, 1.3],
-  [16.4, 0],
+  [2, 6.4],
+  [4, 7.12],
+  [5.2, 7.55],
+  [6, 7.75],
+  [6.8, 7.55],
+  [8, 6.6],
+  [10, 5.15],
+  [12, 3.71],
+  [14, 2.26],
+  [15.73, 1.01],
+  [16.05, 0.7],
+  [16.25, 0],
 ];
 
 const HEAD_FLATTEN = 0.72;
