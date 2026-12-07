@@ -718,6 +718,9 @@ html.intro-reveal [data-nav-logo] {
   position: relative;
   flex: 1;
   min-height: 300px;
+  /* Names on the far side of the ring swing past the screen edge on phones;
+     clip them so the page never grows wider than the viewport. */
+  overflow-x: clip;
 }
 .halo[data-scene="live"] .halo__ring {
   display: block;
