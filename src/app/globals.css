@@ -800,7 +800,10 @@ a:focus-visible :is(.gallery__browser, .gallery__phone) {
   .chapters[data-scene="live"] .chapter {
     height: 260svh;
   }
+  /* Earlier chapters get an extra screen: 160svh for their own demo, then
+     100svh while the next one slides over them. */
   .chapters[data-scene="live"] .chapter:not([data-last]) {
+    height: 360svh;
     margin-bottom: -100svh;
   }
   .chapters[data-scene="live"] .chapter__stage {
@@ -833,11 +836,10 @@ a:focus-visible :is(.gallery__browser, .gallery__phone) {
   margin-top: 20px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(44px, 6.4vw, 112px);
-  line-height: 0.9;
+  font-size: clamp(40px, 4.8vw, 96px);
+  line-height: 0.92;
   letter-spacing: -0.045em;
   text-transform: uppercase;
-  overflow-wrap: anywhere;
 }
 /* Phones: say what it is before showing it. */
 @media (max-width: 767px) {
@@ -888,6 +890,13 @@ a:focus-visible :is(.gallery__browser, .gallery__phone) {
 .chapter__visual {
   position: relative;
 }
+/* Room under the frame for the demo card to hang into, so it never covers
+   the headline of the screen above it. */
+@media (min-width: 768px) {
+  .chapter__visual:has(.verify, .dest) {
+    padding-bottom: clamp(140px, 24svh, 220px);
+  }
+}
 .chapter__frame {
   overflow: hidden;
   border: 1px solid var(--color-graphite);
@@ -924,62 +933,317 @@ a:focus-visible :is(.gallery__browser, .gallery__phone) {
 .chapter-demo {
   font-variant-numeric: tabular-nums;
 }
-.pipeline {
+/* Floating demo cards on web chapters sit over the frame's corner. */
+.verify,
+.dest {
   position: relative;
-  width: min(340px, 100%);
+  width: min(360px, 100%);
   margin-top: 20px;
-  padding: 20px 22px;
-  border: 1px solid var(--color-graphite);
-  background: color-mix(in srgb, var(--color-ink) 88%, transparent);
-  backdrop-filter: blur(10px);
 }
 @media (min-width: 768px) {
-  .pipeline {
+  .verify,
+  .dest {
     position: absolute;
-    left: -6%;
-    bottom: -8%;
+    left: 5%;
+    bottom: 0;
     margin: 0;
   }
 }
-.pipeline__steps {
-  position: relative;
+
+/* EasyHire's own verification card, in its colours. */
+.verify {
+  padding: 18px 20px 8px;
+  border: 1px solid rgb(32 36 43 / 0.12);
+  border-radius: 14px;
+  background: rgb(247 245 240);
+  color: rgb(32 36 43);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.55);
+  font-family: var(--font-sans);
+}
+.verify__role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.verify__title {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.verify ol {
+  margin-top: 12px;
+}
+.verify__step {
   display: grid;
-  gap: 16px;
-  margin-top: 16px;
-  padding-left: 22px;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid rgb(32 36 43 / 0.1);
 }
-.pipeline__rail {
-  position: absolute;
-  left: 3px;
-  top: 6px;
-  bottom: 6px;
-  width: 1px;
-  background: var(--color-graphite);
+.verify__pill {
+  justify-self: start;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-.pipeline__rail span {
+.verify__pill[data-status="Done"] {
+  background: rgb(11 90 82 / 0.12);
+  color: rgb(11 90 82);
+}
+.verify__pill[data-status="Live"] {
+  background: rgb(11 90 82);
+  color: #fff;
+}
+.verify__pill[data-status="Next"] {
+  border: 1px solid rgb(242 169 59);
+  color: rgb(160 100 10);
+}
+.verify__step-title {
   display: block;
-  height: 100%;
-  background: var(--color-paper);
-  transform-origin: 50% 0;
+  font-size: 14px;
+  font-weight: 500;
 }
-.pipeline__step {
+.verify__step-detail {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* Luwas: trending places and the three-step flow. */
+.dest {
+  padding: 20px 22px;
+  border: 1px solid var(--color-graphite);
+  background: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  backdrop-filter: blur(10px);
+}
+.dest__places {
+  margin-top: 12px;
+}
+.dest__place {
   display: flex;
   gap: 12px;
-  align-items: baseline;
-  font-size: 15px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-graphite);
 }
-.pipeline__index {
-  opacity: 0.5;
+.dest__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
-.pipeline__done {
+.dest__where {
+  display: block;
+  margin-top: 4px;
+  opacity: 0.55;
+}
+.dest__tag {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--color-steel);
+  border-radius: 999px;
+  font-size: 9px;
+}
+.dest__flow {
   display: flex;
   gap: 10px;
   align-items: center;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--color-graphite);
+  margin-top: 16px;
 }
-.pipeline__dot,
+.dest__flow li + li::before {
+  content: "→";
+  margin-right: 10px;
+  opacity: 0.5;
+}
+
+/* Groove: the contribution grid. */
+.habits {
+  display: grid;
+  gap: 16px;
+  max-width: 380px;
+}
+.habits__grid {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+}
+.habits__cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ch-fg) 9%, transparent);
+}
+.habits__cell[data-level="1"] {
+  background: color-mix(in srgb, var(--ch-accent) 35%, transparent);
+}
+.habits__cell[data-level="2"] {
+  background: color-mix(in srgb, var(--ch-accent) 70%, transparent);
+}
+.habits__cell[data-level="3"] {
+  background: var(--ch-accent);
+}
+.habits__row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ch-fg) 20%, transparent);
+}
+.habits__row dd {
+  opacity: 0.6;
+}
+
+/* EasyHire's home hero, rebuilt. Sized in container units so it scales with
+   the frame like a screenshot would, but stays sharp. */
+.chapter__screen:has(.eh) {
+  container-type: inline-size;
+}
+.eh {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 4.4cqw;
+  background: rgb(245 246 244);
+  color: rgb(32 36 43);
+  font-family: var(--font-sans);
+}
+.eh-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 7cqw;
+  font-size: 1.45cqw;
+}
+.eh-brand {
+  display: flex;
+  gap: 0.9cqw;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.6cqw;
+}
+.eh-mark {
+  width: 2.4cqw;
+  height: 1.9cqw;
+  border-radius: 50% 50% 50% 0;
+  background: linear-gradient(135deg, rgb(242 169 59) 50%, rgb(11 90 82) 50%);
+}
+.eh-links,
+.eh-actions {
+  display: flex;
+  gap: 3cqw;
+  align-items: center;
+}
+.eh-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5.5cqw;
+  font-family: var(--font-mono);
+  font-size: 1.05cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.eh-h1 {
+  margin-top: 1.6cqw;
+  font-size: 7.4cqw;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.eh-serif {
+  align-self: flex-end;
+  margin-top: -1.2cqw;
+  color: rgb(11 90 82);
+  font-size: 7cqw;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.eh-rule {
+  position: relative;
+  height: 1px;
+  margin-top: 2.4cqw;
+  background: rgb(32 36 43 / 0.5);
+}
+.eh-rule span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.2cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(242 169 59);
+  translate: -50% -50%;
+}
+.eh-cols {
+  display: flex;
+  justify-content: space-between;
+  gap: 6cqw;
+  margin-top: 3cqw;
+}
+.eh-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  max-width: 40cqw;
+}
+.eh-col--right {
+  align-items: flex-end;
+  text-align: right;
+}
+.eh-kicker {
+  font-family: var(--font-mono);
+  font-size: 1.05cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.eh-kicker--amber {
+  color: rgb(180 120 30);
+}
+.eh-kicker--green {
+  color: rgb(11 90 82);
+}
+.eh-copy {
+  font-size: 1.6cqw;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+.eh-btn {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  height: 4.2cqw;
+  padding-inline: 2.2cqw;
+  border-radius: 999px;
+  font-size: 1.5cqw;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.eh-col--right .eh-btn {
+  align-self: flex-end;
+}
+.eh-nav .eh-btn {
+  height: 3.6cqw;
+  font-size: 1.35cqw;
+}
+.eh-btn--green {
+  background: rgb(11 90 82);
+  color: #fff;
+}
+.eh-btn--amber {
+  background: rgb(242 169 59);
+  color: rgb(32 36 43);
+}
 .booking__dot {
   width: 8px;
   height: 8px;
