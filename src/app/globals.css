@@ -771,6 +771,322 @@ a:focus-visible :is(.gallery__browser, .gallery__phone) {
   display: none;
 }
 
+/* ---------- Home: work chapters (prototype) ---------- */
+.chapters {
+  padding-top: calc(var(--spacing-nav) + 6vh);
+}
+.chapter {
+  position: relative;
+}
+.chapter__stage {
+  --ch-fg: var(--ch-ink, var(--color-paper));
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--spacing-nav) + 3vh) 0 6vh;
+  overflow: clip;
+  background: var(--ch-bg, var(--color-ink));
+  color: var(--ch-fg);
+  border-top: 1px solid var(--color-graphite);
+  transform-origin: 50% 0;
+}
+.chapter__stage[data-themed] {
+  border-top-color: transparent;
+}
+/* Desktop with motion: each chapter pins for its demo, and the next one slides
+   up over it (the -100svh lets this one stay stuck while that happens). */
+@media (min-width: 768px) {
+  .chapters[data-scene="live"] .chapter {
+    height: 260svh;
+  }
+  .chapters[data-scene="live"] .chapter:not([data-last]) {
+    margin-bottom: -100svh;
+  }
+  .chapters[data-scene="live"] .chapter__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+.chapter__grid {
+  display: grid;
+  gap: clamp(32px, 4vw, 64px);
+  width: 100%;
+  padding-inline: var(--spacing-gutter);
+}
+@media (min-width: 768px) {
+  .chapter__grid--web {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    align-items: center;
+    padding-right: 0;
+  }
+  .chapter__grid--mobile {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.chapter__muted {
+  opacity: 0.6;
+}
+.chapter__name {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(44px, 6.4vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+/* Phones: say what it is before showing it. */
+@media (max-width: 767px) {
+  .chapter__grid--mobile .chapter__copy {
+    order: -1;
+  }
+}
+.chapter__grid--mobile .chapter__name {
+  font-size: clamp(40px, 5vw, 84px);
+}
+.chapter__line {
+  max-width: 34ch;
+  margin-top: 24px;
+}
+.chapter__note {
+  display: inline-block;
+  max-width: 40ch;
+  margin-top: 20px;
+  padding: 8px 12px;
+  background: var(--ch-accent, var(--color-paper));
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+.chapter__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+  opacity: 0.75;
+}
+.chapter__cta {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  height: 48px;
+  margin-top: 32px;
+  padding-inline: 20px;
+  border: 1px solid currentColor;
+  transition: background-color 0.5s var(--ease-expo), color 0.5s var(--ease-expo);
+}
+.chapter__cta:hover,
+.chapter__cta:focus-visible {
+  background: var(--ch-fg);
+  color: var(--ch-bg, var(--color-ink));
+}
+
+/* Web: a browser frame that runs off the right edge, the demo over its corner. */
+.chapter__visual {
+  position: relative;
+}
+.chapter__frame {
+  overflow: hidden;
+  border: 1px solid var(--color-graphite);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  background: var(--color-carbon);
+}
+@media (max-width: 767px) {
+  .chapter__frame {
+    border-right: 1px solid var(--color-graphite);
+    border-radius: 10px;
+  }
+}
+.chapter__chrome {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-graphite);
+}
+.chapter__chrome span {
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-graphite);
+}
+.chapter__screen {
+  position: relative;
+  aspect-ratio: 1.75;
+  overflow: hidden;
+}
+.chapter__shot {
+  transform-origin: 0 0;
+}
+.chapter-demo {
+  font-variant-numeric: tabular-nums;
+}
+.pipeline {
+  position: relative;
+  width: min(340px, 100%);
+  margin-top: 20px;
+  padding: 20px 22px;
+  border: 1px solid var(--color-graphite);
+  background: color-mix(in srgb, var(--color-ink) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+@media (min-width: 768px) {
+  .pipeline {
+    position: absolute;
+    left: -6%;
+    bottom: -8%;
+    margin: 0;
+  }
+}
+.pipeline__steps {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding-left: 22px;
+}
+.pipeline__rail {
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--color-graphite);
+}
+.pipeline__rail span {
+  display: block;
+  height: 100%;
+  background: var(--color-paper);
+  transform-origin: 50% 0;
+}
+.pipeline__step {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 15px;
+}
+.pipeline__index {
+  opacity: 0.5;
+}
+.pipeline__done {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-graphite);
+}
+.pipeline__dot,
+.booking__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 12px #4ade80;
+}
+
+/* Mobile: a tilted phone, the product's job rebuilt beside it. */
+.chapter__phone-wrap {
+  display: flex;
+  justify-content: center;
+}
+.chapter__phone {
+  position: relative;
+  width: min(300px, 62vw);
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  border: 8px solid #0d0d0d;
+  border-radius: 42px;
+  background: #0d0d0d;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+  rotate: -6deg;
+}
+@media (min-width: 768px) {
+  .chapter__phone {
+    width: min(22vw, 40svh);
+  }
+}
+.booking {
+  display: grid;
+  gap: 14px;
+  max-width: 380px;
+}
+.booking__input {
+  min-height: 4.2em;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--ch-ink, var(--color-paper));
+  color: var(--color-ink);
+  font-size: 17px;
+  line-height: 1.35;
+}
+.booking__model {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  opacity: 0.75;
+}
+.booking__model::before,
+.booking__model::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+.booking__card {
+  border: 1px solid color-mix(in srgb, var(--ch-fg) 30%, transparent);
+}
+.booking__head {
+  padding: 10px 14px;
+  background: var(--ch-accent, var(--color-paper));
+  color: var(--color-ink);
+}
+.booking__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-top: 1px solid color-mix(in srgb, var(--ch-fg) 20%, transparent);
+}
+.booking__row dt {
+  opacity: 0.6;
+}
+.booking__row dd {
+  text-align: right;
+}
+.booking__footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  opacity: 0.85;
+}
+.chapters__more {
+  position: relative;
+  z-index: 10;
+  background: var(--color-ink);
+  padding-block: 12vh;
+}
+.chapters__more-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-graphite);
+}
+.chapters__more-link .t-h2 {
+  transition: transform 0.6s var(--ease-expo);
+}
+.chapters__more-link:hover .t-h2,
+.chapters__more-link:focus-visible .t-h2 {
+  transform: translateX(12px);
+}
+
 /* ---------- Home: services halo ---------- */
 .halo {
   padding-block: calc(var(--spacing-nav) + 2vh) 6vh;

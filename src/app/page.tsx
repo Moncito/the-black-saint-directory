@@ -5,7 +5,7 @@ import { seo } from "@/content/seo";
 import { hero, site } from "@/content/site";
 import { ManilaClock } from "@/components/ManilaClock";
 import { Manifesto } from "@/components/home/Manifesto";
-import { WorkGallery } from "@/components/home/WorkGallery";
+import { WorkChapters } from "@/components/home/WorkChapters";
 import { ServicesHalo } from "@/components/home/ServicesHalo";
 import { ProcessLine } from "@/components/home/ProcessLine";
 import { Proof } from "@/components/home/Proof";
@@ -47,8 +47,8 @@ export default function Home() {
       {/* 2 — Manifesto: pinned, word by word, the line under the key words. */}
       <Manifesto />
 
-      {/* 3 — Selected work: pinned horizontal gallery, colour at the centre. */}
-      <WorkGallery />
+      {/* 3 — Selected work: one chapter per project, each with a live demo. */}
+      <WorkChapters />
 
       {/* 4 — Services halo. */}
       <ServicesHalo />
