@@ -73,12 +73,14 @@ Results lines marked [RESULT] need real numbers or facts from the owner before l
 ### 01 — EasyHire VA Solutions
 *Web application · Recruitment · Client*
 **The problem:** Finding real virtual-assistant work is confusing and risky for many Filipinos, and employers struggle to find VAs they can trust.
+**Live:** https://easyhireva.com/
 **What we did:** We designed and built a two-sided platform with a recruiter who has more than 20 years in recruitment and outsourcing — a clear, easy-to-understand experience for VAs, and a verified hiring flow for employers.
 **Result:** [RESULT]
 
 ### 02 — Luwas Travel
 *Web application · Travel · Client: MDCC Travel and Tours*
 **The problem:** Planning a local trip in the Philippines means juggling pages, chats and spreadsheets.
+**Live:** https://luwas-travel-app.vercel.app/
 **What we did:** A travel companion focused on local destinations: curated places, personalised itineraries and booking in one place.
 **Result:** [RESULT]
 
@@ -101,14 +103,17 @@ Live: https://feastables-nine.vercel.app/
 ### 06 — Groove
 *Mobile app · Habits*
 Log what you did today — from running to reading to shipping code — and watch it fill a contribution grid. Then share the streak with a community feed.
+Code: https://github.com/Moncito/groove · Stack: Expo, React Native, Supabase, Skia, Reanimated
 
 ### 07 — TrabaWHO
 *Mobile app · Local AI*
 Describe the problem at home in Taglish. A language model running on the phone turns it into a bookable job — and it keeps working in airplane mode.
+Code: https://github.com/Moncito/TrabaWHO · Stack: On-device LLM, Offline-first sync, React Native, TypeScript
 
 ### 08 — Luwas Mobile
 *Mobile app · Travel · Client: MDCC Travel and Tours*
 The mobile side of Luwas. Browse destinations, book trips and manage itineraries, with in-app chat support, weather and traveller reviews.
+Code: https://github.com/Moncito/luwas-native · Stack: Expo, React Native, Firebase, OAuth
 
 ## 404
 

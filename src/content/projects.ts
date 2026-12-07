@@ -16,6 +16,8 @@ export type Project = {
   /** null until the owner fills the [RESULT] line in docs/content.md. */
   result: string | null;
   live?: string;
+  /** Public source code, where there is one. */
+  code?: string;
   /** Tech stack for "How we built it". Hidden until the owner supplies it. */
   stack?: string[];
   plate: string;
@@ -47,6 +49,7 @@ export const projects: Project[] = [
       },
     ],
     result: result("[RESULT]"),
+    live: "https://easyhireva.com/",
     plate: "/work/plates/01-easyhire.jpg",
     screen: "/work/screens/easyhire-web.webp",
   },
@@ -68,6 +71,7 @@ export const projects: Project[] = [
       },
     ],
     result: result("[RESULT]"),
+    live: "https://luwas-travel-app.vercel.app/",
     plate: "/work/plates/02-luwas-web.jpg",
     screen: "/work/screens/luwas-web.webp",
   },
@@ -134,6 +138,8 @@ export const projects: Project[] = [
       "Log what you did today — from running to reading to shipping code — and watch it fill a contribution grid. Then share the streak with a community feed.",
     sections: [],
     result: null,
+    code: "https://github.com/Moncito/groove",
+    stack: ["Expo", "React Native", "Supabase", "Skia", "Reanimated"],
     plate: "/work/plates/06-groove.jpg",
     screen: "/work/screens/groove-mobile.webp",
   },
@@ -148,6 +154,8 @@ export const projects: Project[] = [
       "Describe the problem at home in Taglish. A language model running on the phone turns it into a bookable job — and it keeps working in airplane mode.",
     sections: [],
     result: null,
+    code: "https://github.com/Moncito/TrabaWHO",
+    stack: ["On-device LLM", "Offline-first sync", "React Native", "TypeScript"],
     plate: "/work/plates/07-trabawho.jpg",
     screen: "/work/screens/trabawho-mobile.webp",
   },
@@ -162,6 +170,8 @@ export const projects: Project[] = [
       "The mobile side of Luwas. Browse destinations, book trips and manage itineraries, with in-app chat support, weather and traveller reviews.",
     sections: [],
     result: null,
+    code: "https://github.com/Moncito/luwas-native",
+    stack: ["Expo", "React Native", "Firebase", "OAuth"],
     plate: "/work/plates/08-luwas-mobile.jpg",
     screen: "/work/screens/luwas-mobile.webp",
   },

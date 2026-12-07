@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties } from "react";
 import Image from "next/image";
-import { chapters, type Chapter, type Demo } from "@/content/chapters";
+import { chapters, getChapter, type Chapter, type Demo } from "@/content/chapters";
 import { getProject, projects, type Project } from "@/content/projects";
 import { gsap } from "@/lib/gsap";
 import { useScrollScene } from "@/lib/useScrollScene";
@@ -37,41 +37,48 @@ export function WorkChapters() {
     const mm = gsap.matchMedia();
     const blocks = gsap.utils.toArray<HTMLElement>(".chapter", el);
 
-    mm.add(
-      { desktop: "(min-width: 768px)", mobile: "(max-width: 767px)" },
-      (context) => {
-        const { desktop } = context.conditions as { desktop: boolean };
+    mm.add({ desktop: "(min-width: 768px)", mobile: "(max-width: 767px)" }, (context) => {
+      const { desktop } = context.conditions as { desktop: boolean };
 
-        blocks.forEach((block, index) => {
-          const stage = block.querySelector<HTMLElement>(".chapter__stage")!;
-          const next = blocks[index + 1];
-          // Desktop: scrub across the pinned length, finishing before the next
-          // chapter starts to cover this one. Phones: as it passes.
-          const tl = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: desktop
-              ? {
-                  trigger: block,
-                  start: "top top",
-                  end: () => `+=${block.offsetHeight - window.innerHeight * (next ? 2 : 1)}`,
-                  scrub: 0.6,
-                }
-              : { trigger: stage, start: "top 75%", end: "bottom 60%", scrub: 0.6 },
-          });
-          buildChapter(tl, stage);
-
-          // The chapter underneath sinks back as the next one covers it.
-          if (desktop && next) {
-            gsap.to(stage, {
-              scale: 0.92,
-              filter: "brightness(0.35)",
-              ease: "none",
-              scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true },
-            });
-          }
+      blocks.forEach((block, index) => {
+        const stage = block.querySelector<HTMLElement>(".chapter__stage")!;
+        const next = blocks[index + 1];
+        // Desktop: scrub across the pinned length, finishing before the next
+        // chapter starts to cover this one. Phones: as it passes.
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: desktop
+            ? {
+                trigger: block,
+                start: "top top",
+                end: () => `+=${block.offsetHeight - window.innerHeight * (next ? 2 : 1)}`,
+                scrub: 0.6,
+              }
+            : {
+                trigger: stage,
+                start: "top 75%",
+                end: "bottom 60%",
+                scrub: 0.6,
+              },
         });
-      },
-    );
+        buildChapter(tl, stage);
+
+        // The chapter underneath sinks back as the next one covers it.
+        if (desktop && next) {
+          gsap.to(stage, {
+            scale: 0.92,
+            filter: "brightness(0.35)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: next,
+              start: "top bottom",
+              end: "top top",
+              scrub: true,
+            },
+          });
+        }
+      });
+    });
     return () => mm.revert();
   });
 
@@ -82,7 +89,11 @@ export function WorkChapters() {
       </div>
 
       {items.map(({ chapter, project }, i) => {
-        const props = { chapter, project, count: `${pad(i + 1)} / ${pad(items.length)}` };
+        const props = {
+          chapter,
+          project,
+          count: `${pad(i + 1)} / ${pad(items.length)}`,
+        };
         return (
           <div
             key={project.slug}
@@ -120,6 +131,58 @@ export function WorkChapters() {
   );
 }
 
+/**
+ * The same chapter inside a case study: the screen and its live demo, in the
+ * project's colours, playing once as it scrolls through. No pinning — the
+ * case study around it already tells the story.
+ */
+export function CaseChapter({ slug }: { slug: string }) {
+  const root = useRef<HTMLElement>(null);
+  const chapter = getChapter(slug);
+  const project = getProject(slug);
+
+  useScrollScene(root, (el) => {
+    const stage = el.querySelector<HTMLElement>(".chapter__stage");
+    if (!stage) return;
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: stage,
+        start: "top 75%",
+        end: "top 10%",
+        scrub: 0.6,
+      },
+    });
+    buildChapter(tl, stage);
+  });
+
+  if (!chapter || !project) return null;
+  const props: Props = { chapter, project, count: "", variant: "case" };
+  return (
+    <section
+      ref={root}
+      className="chapter chapter--case"
+      aria-label={`${project.name}, working`}
+      style={
+        chapter.theme
+          ? ({
+              "--ch-bg": chapter.theme.bg,
+              "--ch-ink": chapter.theme.ink,
+              "--ch-accent": chapter.theme.accent,
+            } as CSSProperties)
+          : undefined
+      }
+    >
+      <article className="chapter__stage" data-themed={chapter.theme ? "" : undefined}>
+        <div className="w-full">
+          <p className="gutter t-label chapter__muted mb-10">See it work — {chapter.kind}</p>
+          {project.kind === "mobile" ? <MobileChapter {...props} /> : <WebChapter {...props} />}
+        </div>
+      </article>
+    </section>
+  );
+}
+
 /* ---------- animation ---------- */
 
 function buildChapter(tl: gsap.core.Timeline, stage: HTMLElement) {
@@ -128,8 +191,10 @@ function buildChapter(tl: gsap.core.Timeline, stage: HTMLElement) {
 
   // The screen arrives.
   if (has(".chapter__frame")) tl.from(q(".chapter__frame"), { xPercent: 18, duration: 0.3 }, 0);
-  if (has(".chapter__shot")) tl.fromTo(q(".chapter__shot"), { scale: 1.12 }, { scale: 1, duration: 0.6 }, 0);
-  if (has(".chapter__phone")) tl.from(q(".chapter__phone"), { yPercent: 14, rotate: 2, duration: 0.4 }, 0);
+  if (has(".chapter__shot"))
+    tl.fromTo(q(".chapter__shot"), { scale: 1.12 }, { scale: 1, duration: 0.6 }, 0);
+  if (has(".chapter__phone"))
+    tl.from(q(".chapter__phone"), { yPercent: 14, rotate: 2, duration: 0.4 }, 0);
 
   // Rebuilt EasyHire hero: the serif line writes in, the rule draws, the paths open.
   if (has(".eh")) {
@@ -155,7 +220,11 @@ function buildChapter(tl: gsap.core.Timeline, stage: HTMLElement) {
     tl.from(q(".verify"), { opacity: 0, y: 24, duration: 0.1 }, 0.3);
     q(".verify__step").forEach((step, i) => {
       tl.fromTo(step, { opacity: 0.3 }, { opacity: 1, duration: 0.06 }, 0.4 + i * 0.1);
-      tl.from(step.querySelector(".verify__pill"), { scale: 0.5, opacity: 0, duration: 0.06 }, 0.4 + i * 0.1);
+      tl.from(
+        step.querySelector(".verify__pill"),
+        { scale: 0.5, opacity: 0, duration: 0.06 },
+        0.4 + i * 0.1,
+      );
     });
   }
 
@@ -163,7 +232,12 @@ function buildChapter(tl: gsap.core.Timeline, stage: HTMLElement) {
   if (has(".dest")) {
     tl.from(q(".dest"), { opacity: 0, y: 24, duration: 0.1 }, 0.25);
     tl.from(q(".dest__place"), { opacity: 0, x: 24, duration: 0.08, stagger: 0.08 }, 0.32);
-    tl.fromTo(q(".dest__flow li"), { opacity: 0.3 }, { opacity: 1, duration: 0.05, stagger: 0.08 }, 0.6);
+    tl.fromTo(
+      q(".dest__flow li"),
+      { opacity: 0.3 },
+      { opacity: 1, duration: 0.05, stagger: 0.08 },
+      0.6,
+    );
   }
 
   // TrabaWHO: the Taglish types in, then the card fills row by row.
@@ -189,7 +263,13 @@ function buildChapter(tl: gsap.core.Timeline, stage: HTMLElement) {
 
 /* ---------- chapters ---------- */
 
-type Props = { chapter: Chapter; project: Project; count: string };
+type Props = {
+  chapter: Chapter;
+  project: Project;
+  count: string;
+  /** "case": inside a case study, which already has the name and the words. */
+  variant?: "home" | "case";
+};
 
 function Copy({ chapter, project, count }: Props) {
   return (
@@ -218,8 +298,10 @@ function Copy({ chapter, project, count }: Props) {
 function WebChapter(props: Props) {
   const { chapter, project } = props;
   return (
-    <div className="chapter__grid chapter__grid--web">
-      <Copy {...props} />
+    <div
+      className={`chapter__grid chapter__grid--web${props.variant === "case" ? " chapter__grid--case" : ""}`}
+    >
+      {props.variant !== "case" && <Copy {...props} />}
       <div className="chapter__visual">
         <div className="chapter__frame">
           <div aria-hidden="true" className="chapter__chrome">
@@ -252,7 +334,9 @@ function WebChapter(props: Props) {
 function MobileChapter(props: Props) {
   const { chapter, project } = props;
   return (
-    <div className="chapter__grid chapter__grid--mobile">
+    <div
+      className={`chapter__grid chapter__grid--mobile${props.variant === "case" ? " chapter__grid--case" : ""}`}
+    >
       <div className="chapter__phone-wrap">
         <div className="chapter__phone">
           <Image
@@ -265,7 +349,11 @@ function MobileChapter(props: Props) {
         </div>
       </div>
       <DemoView demo={chapter.demo} />
-      <Copy {...props} />
+      {props.variant === "case" ? (
+        chapter.note && <p className="t-label chapter__note self-center">{chapter.note}</p>
+      ) : (
+        <Copy {...props} />
+      )}
     </div>
   );
 }
@@ -436,7 +524,9 @@ function EasyHireScreen() {
         </div>
         <div className="eh-col eh-col--right">
           <span className="eh-kicker eh-kicker--green">For employers</span>
-          <span className="eh-copy">Skilled Filipino VAs, ready to interview. Start on the free plan.</span>
+          <span className="eh-copy">
+            Skilled Filipino VAs, ready to interview. Start on the free plan.
+          </span>
           <span className="eh-btn eh-btn--green">I&apos;m hiring →</span>
         </div>
       </div>

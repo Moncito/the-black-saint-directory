@@ -129,3 +129,5 @@ export const chapters: Chapter[] = [
     },
   },
 ];
+
+export const getChapter = (slug: string) => chapters.find((c) => c.slug === slug);

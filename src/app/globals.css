@@ -689,6 +689,26 @@ html.intro-reveal [data-nav-logo] {
   letter-spacing: -0.045em;
   text-transform: uppercase;
 }
+/* Inside a case study: not pinned, the frame stays whole and centred. */
+.chapter--case .chapter__stage {
+  min-height: auto;
+  padding-block: 14vh;
+}
+.chapter__grid--web.chapter__grid--case {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-right: var(--spacing-gutter);
+}
+.chapter__grid--case .chapter__frame {
+  border-right: 1px solid var(--color-graphite);
+  border-radius: 12px;
+}
+@media (min-width: 768px) {
+  .chapter__grid--mobile.chapter__grid--case {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+}
 /* Phones: say what it is before showing it. */
 @media (max-width: 767px) {
   .chapter__grid--mobile .chapter__copy {

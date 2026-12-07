@@ -8,6 +8,8 @@ import { getNextProject, getProject, projects } from "@/content/projects";
 import { TLink } from "@/components/Transition";
 import { Badge, ExternalLink, Label } from "@/components/ui";
 import { CaseStudyShell } from "@/components/work/CaseStudy";
+import { CaseChapter } from "@/components/home/WorkChapters";
+import { getChapter } from "@/content/chapters";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -75,7 +77,10 @@ export default async function CaseStudy({ params }: Props) {
       </div>
 
       <section className="gutter grid gap-12 py-[14vh] md:grid-cols-[1fr_2fr] md:gap-10">
-        <div>{project.live && <ExternalLink href={project.live}>Live</ExternalLink>}</div>
+        <div className="flex flex-wrap gap-x-8">
+          {project.live && <ExternalLink href={project.live}>Live</ExternalLink>}
+          {project.code && <ExternalLink href={project.code}>Code on GitHub</ExternalLink>}
+        </div>
         <div className="max-w-[60ch] space-y-14">
           {project.summary && (
             <p data-reveal="lines" className="t-h3">
@@ -111,30 +116,42 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </section>
 
-      <div className="gutter pb-[16vh]">
-        <div className={`mx-auto ${mobile ? "device device--phone" : "device device--browser"}`}>
-          {!mobile && (
-            <div aria-hidden="true" className="device__bar">
-              <span />
-              <span />
-              <span />
+      {/* Projects with a home chapter show it working; the rest, the raw screen. */}
+      {getChapter(project.slug) ? (
+        <div className="pb-[16vh]">
+          <CaseChapter slug={project.slug} />
+        </div>
+      ) : (
+        <div className="gutter pb-[16vh]">
+          <div className={`mx-auto ${mobile ? "device device--phone" : "device device--browser"}`}>
+            {!mobile && (
+              <div aria-hidden="true" className="device__bar">
+                <span />
+                <span />
+                <span />
+              </div>
+            )}
+            <div data-scrub className="case__media device__screen">
+              {/* Raw screenshots vary in size; let the browser size them. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.screen}
+                alt={`${project.name} — ${mobile ? "app screen" : "website screenshot"}`}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full"
+              />
             </div>
-          )}
-          <div data-scrub className="case__media device__screen">
-            {/* Raw screenshots vary in size; let the browser size them. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={project.screen}
-              alt={`${project.name} — ${mobile ? "app screen" : "website screenshot"}`}
-              loading="lazy"
-              decoding="async"
-              className="h-auto w-full"
-            />
           </div>
         </div>
-      </div>
+      )}
 
-      <TLink href={`/work/${next.slug}`} shared data-cursor="View" className="case-next gutter group">
+      <TLink
+        href={`/work/${next.slug}`}
+        shared
+        data-cursor="View"
+        className="case-next gutter group"
+      >
         <div>
           <Label>Next project — {next.index}</Label>
           <p className="t-h1 mt-6 transition-transform duration-[1200ms] ease-[var(--ease-expo)] group-hover:translate-x-4">
